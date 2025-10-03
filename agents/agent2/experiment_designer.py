@@ -36,6 +36,5 @@ def generate_protocol(hypothesis_id: str, premises: list[str]) -> Protocol:
     return Protocol(
         protocol_id=str(uuid.uuid4()),
         linked_hypothesis_id=hypothesis_id,
-        validation_steps=steps,
-        feasibility_assessment={"status": "pending_check"} # Initial status
+        validation_steps=steps
     )

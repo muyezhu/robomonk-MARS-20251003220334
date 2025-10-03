@@ -52,9 +52,15 @@ def test_design_experiment_endpoint_success():
 
 
     assert "feasibility_assessment" in protocol_data
-    # Default feasibility from placeholder:
-    assert protocol_data["feasibility_assessment"]["feasible"] == True
-    assert "details" in protocol_data["feasibility_assessment"]
+    assessment = protocol_data["feasibility_assessment"]
+    assert "data_obtainability" in assessment
+    assert "tools_availability" in assessment
+    assert "confidence_score" in assessment
+    assert "summary" in assessment
+    # Based on the mock google_search, we expect these results
+    assert assessment["data_obtainability"] == "PUBLIC"
+    assert assessment["tools_availability"] == "OPEN_SOURCE"
+    assert assessment["confidence_score"] > 0.5
 
 def test_design_experiment_endpoint_empty_hypothesis():
     # Test with a hypothesis that might result in no key premises
