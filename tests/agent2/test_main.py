@@ -52,9 +52,14 @@ def test_design_experiment_endpoint_success():
 
 
     assert "feasibility_assessment" in protocol_data
-    # Default feasibility from placeholder:
-    assert protocol_data["feasibility_assessment"]["feasible"] == True
-    assert "details" in protocol_data["feasibility_assessment"]
+    feasibility_assessment = protocol_data["feasibility_assessment"]
+    assert set(["data_obtainability", "tools_availability", "confidence_score", "summary", "agent3_feedback", "step_scopes"]).issubset(feasibility_assessment.keys())
+
+    agent3_feedback = feasibility_assessment["agent3_feedback"]
+    assert "feasible" in agent3_feedback
+    assert "confidence" in agent3_feedback
+    assert isinstance(feasibility_assessment["step_scopes"], list)
+    assert len(feasibility_assessment["step_scopes"]) == len(protocol_data["validation_steps"])
 
 def test_design_experiment_endpoint_empty_hypothesis():
     # Test with a hypothesis that might result in no key premises

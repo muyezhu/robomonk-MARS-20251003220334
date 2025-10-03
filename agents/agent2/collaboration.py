@@ -1,28 +1,25 @@
-# Removed pydantic import, as Protocol is now a dataclass
-from .models import Protocol # Importing Protocol model from .models
+"""Agent collaboration utilities for Agent 2."""
+from __future__ import annotations
 
-# Removed commented-out local Protocol definition
+from typing import Optional
+
+from .feasibility import FeasibilityAnalyzer, GoogleSearchTool
+from .models import Protocol
+
 
 def confirm_protocol_with_hypothesizer(protocol_json: Protocol) -> bool:
-    """
-    Simulates confirming the generated protocol with Agent 1 (Hypothesizer).
-    Placeholder implementation.
-    """
+    """Simulates confirming the generated protocol with Agent 1 (Hypothesizer)."""
+
     print(f"CONFIRMING PROTOCOL WITH HYPOTHESIZER (Agent 1): {protocol_json.protocol_id}")
-    # In a real scenario, this would involve an API call or message queue
-    return True # Assume confirmed for now
+    return True
 
-def check_build_feasibility(requirements_list: list) -> dict:
-    """
-    Simulates checking the build feasibility of the protocol with Agent 3.
-    Placeholder implementation.
-    """
-    print(f"CHECKING BUILD FEASIBILITY (Agent 3) for: {requirements_list}")
-    # In a real scenario, this would involve an API call or message queue
-    # For now, derive some dummy requirements from the protocol
-    if not requirements_list:
-        return {"feasible": True, "confidence": 0.9, "details": "No specific requirements listed, assumed feasible."}
 
-    # Example: Could check for specific keywords or complexity if requirements were more structured
-    # For now, just a generic successful response.
-    return {"feasible": True, "confidence": 0.85, "details": "Feasibility check passed with dummy data."}
+def check_build_feasibility(
+    protocol: Protocol,
+    *,
+    search_tool: Optional[GoogleSearchTool] = None,
+) -> dict:
+    """Assess feasibility by combining tool outputs and Agent 3 feedback."""
+
+    analyzer = FeasibilityAnalyzer(search_tool=search_tool)
+    return analyzer.analyze_protocol(protocol)
