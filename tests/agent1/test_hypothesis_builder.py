@@ -1,13 +1,7 @@
 import unittest
 from unittest.mock import patch, call
-import sys
-import os
 import json
 import uuid # For checking hypothesis_id format
-
-# Adjust path to import from the project's 'agents' folder
-project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, project_root)
 
 from agents.agent1.hypothesis_builder import HypothesisBuilder, ConversationState
 

@@ -1,0 +1,1 @@
+# This file makes Python treat the 'tests/agent2' directory as a package.

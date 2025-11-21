@@ -1,12 +1,4 @@
 import unittest
-import sys
-import os
-
-# Adjust the path to import from the parent directory's 'agents' folder
-# This assumes 'tests' is at the same level as the main project directory containing 'agents'
-# Get the absolute path to the project root (assuming 'tests' is one level down)
-project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, project_root)
 
 from agents.agent1.state_machine import StateMachine, ConversationState
 
